@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>WasteWise</title>
+<style>
+body{font-family:Inter,system-ui;background:#f2fff7;padding:20px;color:#06302d}
+.card{background:#fff;padding:14px;border-radius:12px;box-shadow:0 8px 20px rgba(6,12,20,0.04);max-width:900px;margin:0 auto}
+.row{display:flex;gap:8px;align-items:center}
+.btn{padding:8px;border-radius:8px;border:0;background:#10b981;color:#012;cursor:pointer}
+.small{font-size:13px;color:#6b7280}
+.result{margin-top:12px}
+</style>
+</head><body>
+<div class="card">
+  <h1>WasteWise</h1>
+  <div class="row">
+    <input id="item" placeholder="Type an item (e.g., banana peel, glass bottle)" style="flex:1"/>
+    <select id="loc"><option>Block A</option><option>Block B</option></select>
+    <button id="check" class="btn">Check</button>
+  </div>
+  <div class="result" id="result"></div>
+  <div style="margin-top:12px" class="small">Tips: Compost kitchen waste; rinse recyclables; avoid plastic when possible.</div>
+</div>
+
+<script>
+const guide = {
+  'banana peel':'Organic (Compost)',
+  'glass bottle':'Recyclable (Glass)',
+  'plastic bottle':'Recyclable (Plastic)',
+  'takeaway box':'Mixed Waste',
+  'paper':'Recyclable (Paper)'
+};
+const schedule = {'Block A':'Tue & Fri','Block B':'Mon & Thu'};
+document.getElementById('check').addEventListener('click', ()=>{
+  const val = document.getElementById('item').value.trim().toLowerCase();
+  const loc = document.getElementById('loc').value;
+  const res = guide[val] || 'Mixed / Check local rules';
+  document.getElementById('result').innerHTML = `<div><strong>Classification:</strong> ${res}</div><div style="margin-top:6px" class="small">Collection days for ${loc}: ${schedule[loc]}</div>`;
+});
+</script>
+</body></html>
